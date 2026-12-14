@@ -8,7 +8,9 @@ brightness slider, optional swatches, optional hex readout and copy to clipboard
 - UI is built from plain THREE meshes owned by the entity, so it is interactive
   in the same tick it is created
 
-[Sky tint](examples/basic) Â· [Swatches](examples/swatches) Â· [Hex readout](examples/hex) Â· [Props](examples/props)
+**Live demo:** https://mokargas.github.io/aframe-colorwheel-component/
+
+[Sky tint](examples/basic) · [Swatches](examples/swatches) · [Hex readout](examples/hex) · [Props](examples/props)
 
 ## Install
 
