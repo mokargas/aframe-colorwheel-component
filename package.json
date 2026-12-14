@@ -1,7 +1,7 @@
 {
   "name": "aframe-colorwheel-component",
-  "version": "2.0.0",
-  "description": "Colour wheel picker component for A-Frame 1.x",
+  "version": "2.0.1",
+  "description": "Colour wheel picker component for A-Frame 1.5+",
   "type": "module",
   "main": "dist/aframe-colorwheel-component.js",
   "module": "index.js",

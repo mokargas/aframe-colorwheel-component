@@ -10,7 +10,7 @@ brightness slider, optional swatches, optional hex readout and copy to clipboard
 
 **Live demo:** https://mokargas.github.io/aframe-colorwheel-component/
 
-[Sky tint](examples/basic) · [Swatches](examples/swatches) · [Hex readout](examples/hex) · [Props](examples/props)
+[Sky tint](https://mokargas.github.io/aframe-colorwheel-component/examples/basic/) · [Swatches](https://mokargas.github.io/aframe-colorwheel-component/examples/swatches/) · [Hex readout](https://mokargas.github.io/aframe-colorwheel-component/examples/hex/) · [Props](https://mokargas.github.io/aframe-colorwheel-component/examples/props/)
 
 ## Install
 
@@ -37,7 +37,7 @@ import 'aframe-colorwheel-component'
 ```html
 <a-scene>
   <a-entity camera look-controls="pointerLockEnabled: false">
-    <a-entity cursor="rayOrigin: mouse" raycaster="objects: [colorwheel]"></a-entity>
+    <a-entity cursor="rayOrigin: mouse" raycaster="far: 20"></a-entity>
   </a-entity>
 
   <a-colorwheel position="-1 1.4 -1.8" rotation="0 18 0" showhexvalue="true"></a-colorwheel>
@@ -113,8 +113,9 @@ wheel.getColor()            // '#2aa8dc'
   lodash or clipboard libraries. Rounded corners come from a THREE.Shape, tweens
   from a local rAF helper and copying from `navigator.clipboard` with a
   `document.execCommand` fallback.
-- Keep the raycaster filtered to the wheel entity (`objects: [colorwheel]`) so
-  floors and props do not intercept clicks.
+- The examples leave the raycaster unfiltered. If your scene has other
+  interactive geometry, give the wheel entity a class and filter with
+  `objects: .colorwheel` so only the picker can receive the click.
 - The picker is flat, so it is best mounted on a wall, panel or controller menu.
 
 ## Development
