@@ -1,4 +1,4 @@
-﻿# aframe-colorwheel-component
+# aframe-colorwheel-component
 
 A colour wheel picker for [A-Frame](https://aframe.io): hue/saturation wheel,
 brightness slider, optional swatches, optional hex readout and copy to clipboard.
@@ -128,4 +128,3 @@ npm run build     # dist/aframe-colorwheel-component{,.min}.js
 ## Licence
 
 MIT. Original component by Mo Kargas (DEVLAD).
-

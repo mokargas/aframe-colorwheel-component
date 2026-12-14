@@ -1,4 +1,4 @@
-﻿import { beforeAll, describe, expect, it, vi } from 'vitest'
+import { beforeAll, describe, expect, it, vi } from 'vitest'
 import * as THREE from 'three'
 
 const registered = {}
@@ -200,6 +200,3 @@ describe('colorwheel', () => {
     expect(component.tweens.size).toBe(0)
   })
 })
-
-
-

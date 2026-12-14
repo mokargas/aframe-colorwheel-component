@@ -1,4 +1,4 @@
-﻿export function roundedRectShape (THREE, width, height, radius) {
+export function roundedRectShape (THREE, width, height, radius) {
   const halfWidth = width / 2
   const halfHeight = height / 2
   const r = Math.min(radius, halfWidth, halfHeight)
@@ -110,4 +110,3 @@ export async function copyText (text) {
     return false
   }
 }
-

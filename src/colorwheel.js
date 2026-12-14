@@ -1,4 +1,4 @@
-﻿import {
+import {
   arraysEqual,
   brightnessToPosition,
   hexToHsv,
@@ -445,4 +445,3 @@ AFRAME.registerPrimitive('a-colorwheel', {
     swatches: 'colorwheel.swatches'
   }
 })
-

@@ -198,7 +198,7 @@ var AFrameColorwheel = (function(exports) {
 		if (navigator.clipboard && navigator.clipboard.writeText) try {
 			await navigator.clipboard.writeText(text);
 			return true;
-		} catch (error) {}
+		} catch {}
 		try {
 			const field = document.createElement("textarea");
 			field.value = text;
@@ -210,7 +210,7 @@ var AFrameColorwheel = (function(exports) {
 			const copied = document.execCommand("copy");
 			document.body.removeChild(field);
 			return copied;
-		} catch (error) {
+		} catch {
 			return false;
 		}
 	}
