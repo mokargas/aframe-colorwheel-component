@@ -1,42 +1,57 @@
-<!DOCTYPE html>
-<html>
+﻿<!doctype html>
+<html lang="en">
   <head>
-    <meta charset="utf-8">
-    <title>A-Frame Colorwheel Component: Basic Prop colorization example</title>
-    <meta name="description" content="A-Frame Colorwheel">
-    <script src="https://aframe.io/releases/0.6.1/aframe.min.js"></script>
-    <script src="https://cdn.rawgit.com/feiss/aframe-environment-component/master/dist/aframe-environment-component.min.js"></script>
-    <script src="../../dist/aframe-colorwheel-component.js"></script>
-    <script type="text/javascript">
-       //Example of using the color wheel with events
-       AFRAME.registerComponent('color-listener', {
-         init: function(){
-           const el = this.el;
-           document.body.addEventListener('didchangecolor', function(evt){
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Colour wheel: sky tint</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #05070b; }
+      .caption {
+        position: fixed; left: 16px; bottom: 16px; z-index: 2;
+        font: 13px/1.4 ui-monospace, monospace; color: #9fb0c8;
+        background: rgba(5, 7, 11, 0.72); padding: 8px 12px; border-radius: 8px;
+      }
+      .caption a { color: #7fa6ff; }
+    </style>
+    <script type="module">
+      import 'aframe'
+      import '../../index.js'
 
-              //Available return formats from colorwheel
-              let style = evt.detail.style
-              let rgb = evt.detail.rgb
-              let hsv = evt.detail.hsv
-
-              el.setAttribute('environment', 'dressingColor', style)
-           })
-         }
-       })
+      AFRAME.registerComponent('colour-target', {
+        init () {
+          this.onColour = event => {
+            this.el.setAttribute('material', 'color', event.detail.hex)
+          }
+          document.body.addEventListener('didchangecolor', this.onColour)
+        },
+        remove () {
+          document.body.removeEventListener('didchangecolor', this.onColour)
+        }
+      })
     </script>
   </head>
   <body>
-    <a-scene>
-      <a-entity laser-controls="hand: right"></a-entity>
-      <a-entity laser-controls="hand: left"></a-entity>
-      <a-entity>
-        <a-camera raycaster look-controls-enabled wasd-controls-enabled>
-          <a-entity cursor="rayOrigin: mouse"></a-entity>
-        </a-camera>
+    <a-scene renderer="colorManagement: true; toneMapping: ACESFilmic" background="color: #05070b">
+      <a-entity camera position="0 1.5 0.8" look-controls="pointerLockEnabled: false" wasd-controls>
+        <a-entity cursor="rayOrigin: mouse; fuse: false" raycaster="far: 20"></a-entity>
       </a-entity>
-      <a-colorwheel position="-1.578 1 -2.5" rotation="0 21.601 0" showhexvalue="true"></a-colorwheel>
-      <a-entity environment="preset: japan; lighting: none" color-listener></a-entity>
+
+      <a-entity laser-controls="hand: right" raycaster="far: 20"></a-entity>
+
+      <a-sky radius="30" colour-target color="#6EBAA7"></a-sky>
+
+      <a-plane
+        geometry="primitive: plane; width: 30; height: 30"
+        material="color: #1a1f28; roughness: 0.9"
+        rotation="-90 0 0"
+        position="0 0 0">
+      </a-plane>
+
+      <a-colorwheel position="-1.1 1.2 -1.8" rotation="0 18 0"></a-colorwheel>
     </a-scene>
 
+    <div class="caption">Aim at the wheel and click. <a href="../">Back</a></div>
   </body>
 </html>
+
+

@@ -1,0 +1,62 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Colour wheel: props</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #05070b; }
+      .caption {
+        position: fixed; left: 16px; bottom: 16px; z-index: 2;
+        font: 13px/1.4 ui-monospace, monospace; color: #9fb0c8;
+        background: rgba(5, 7, 11, 0.72); padding: 8px 12px; border-radius: 8px;
+      }
+      .caption a { color: #7fa6ff; }
+    </style>
+    <script type="module">
+      import 'aframe'
+      import '../../index.js'
+
+      AFRAME.registerComponent('colour-target', {
+        init () {
+          this.onColour = event => {
+            this.el.setAttribute('material', 'color', event.detail.hex)
+          }
+          document.body.addEventListener('didchangecolor', this.onColour)
+        },
+        remove () {
+          document.body.removeEventListener('didchangecolor', this.onColour)
+        }
+      })
+    </script>
+  </head>
+  <body>
+    <a-scene renderer="colorManagement: true; toneMapping: ACESFilmic" background="color: #181d26">
+      <a-entity camera position="0 1.5 0.8" look-controls="pointerLockEnabled: false" wasd-controls>
+        <a-entity cursor="rayOrigin: mouse; fuse: false" raycaster="far: 20"></a-entity>
+      </a-entity>
+
+      <a-entity light="type: ambient; intensity: 0.5"></a-entity>
+      <a-entity light="type: directional; intensity: 0.9; position: 2 4 3"></a-entity>
+
+      <a-box colour-target width="0.5" height="0.5" depth="0.5" position="0.6 0.5 -2" material="color: #ff0045; roughness: 0.5"></a-box>
+      <a-sphere colour-target position="1.2 0.35 -2.5" radius="0.35" material="color: #ffed00; roughness: 0.5"></a-sphere>
+      <a-cylinder colour-target position="1.7 0.35 -1.9" radius="0.2" height="0.7" material="color: #b14bff; roughness: 0.5"></a-cylinder>
+
+      <a-plane
+        geometry="primitive: plane; width: 30; height: 30"
+        material="color: #232a35; roughness: 0.9"
+        rotation="-90 0 0"
+        position="0 0 0">
+      </a-plane>
+
+      <a-colorwheel position="-1.1 1.2 -1.8" rotation="0 18 0" showswatches="true"></a-colorwheel>
+    </a-scene>
+
+    <div class="caption">All props share one listener. <a href="../">Back</a></div>
+  </body>
+</html>
+
+
+
+
