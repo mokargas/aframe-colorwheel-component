@@ -1,105 +1,130 @@
-## aframe-colorwheel-component
+# aframe-colorwheel-component
 
-[![Version](http://img.shields.io/npm/v/aframe-colorwheel-component.svg?style=flat-square)](https://npmjs.org/package/aframe-colorwheel-component)
-[![License](http://img.shields.io/npm/l/aframe-colorwheel-component.svg?style=flat-square)](https://npmjs.org/package/aframe-colorwheel-component)
+A colour wheel picker for [A-Frame](https://aframe.io): hue/saturation wheel,
+brightness slider, optional swatches, optional hex readout and copy to clipboard.
 
-A-Frame Color Wheel component, designed to be used with A-Frame Material
+- A-Frame 1.5+ (tested on 1.8)
+- Works with the mouse cursor, controller cursors and laser controls
+- UI is built from plain THREE meshes owned by the entity, so it is interactive
+  in the same tick it is created
 
-***NOTE: A-Frame Material is not required to use this component***
+[Sky tint](examples/basic) Â· [Swatches](examples/swatches) Â· [Hex readout](examples/hex) Â· [Props](examples/props)
 
-For [A-Frame](https://aframe.io).
+## Install
 
-![Example of Colorwheel](https://raw.githubusercontent.com/mokargas/aframe-colorwheel-component/master/examples/acwc.gif "Example of Colorwheel")
-
-### Examples
-
-* [Basic: Sky Changer](https://mokargas.github.io/aframe-colorwheel-component/examples/basic/index-sky.html)
-* [Basic: Prop Colorization](https://mokargas.github.io/aframe-colorwheel-component/examples/basic)
-* [Basic: Show Hex Value](https://mokargas.github.io/aframe-colorwheel-component/examples/basic/index-showhex.html)
-* [Basic: Show Swatches](https://mokargas.github.io/aframe-colorwheel-component/examples/basic/index-showswatches.html)
-
-### API
-
-| Property | Description | Default Value |
-| -------- | ----------- | ------------- |
-| disabled         | Wether the color wheel responds to clicks or taps            |  false              |
-| backgroundcolor         | Background color of the UI        |  #fff              |
-| wheelSize         | Size (m)  if the color wheel element. Note: This will determine the UI size automatically and assumes a a square element     |  0.4 (40cm)             |
-| showSelection         | Show the color-selected circle (top left corner of UI)    |  true              |
-| selectionSize         | Size (m) of the selection circle, if enabled    |  0.10 (10cm)              |
-| showHexValue         | Show the color as a hex value (Note: currently output only). If enabled, you can click on the value to copy the contents to your clipboard on selected devices only |  false  |
-| showSwatches         | Show a collection of swatch colors, specified by the swatches property |  false  |
-| swatches         | If showSwatches is set to true, the following colors will be available |  ['#000000', '#FFFFFF', '#ff0000', '#2aa8dc', '#ffed00', '#4c881d', '#b14bff']  |
-
-
-
-### Installation
-
-#### Browser
-
-* Install and use by directly including the [browser files](dist):
-* Create a listener component to listen for changes
+### Script tag
 
 ```html
-<head>
-  <title>My Cool A-Frame Scene</title>
-  <script src="https://aframe.io/releases/0.6.1/aframe.min.js"></script>
-  <script src="https://unpkg.com/aframe-colorwheel-component/dist/aframe-colorwheel-component.min.js"></script>
-  <script type="text/javascript">
-     //Example of using the color wheel with events
-     AFRAME.registerComponent('color-listener', {
-       init: function(){
-         const el = this.el;
-         document.body.addEventListener('didchangecolor', function(evt){
-
-            //Available return formats from colorwheel
-            let style = evt.detail.style
-            let rgb = evt.detail.rgb
-            let hsv = evt.detail.hsv
-            let hex = evt.detail.hex
-
-            el.setAttribute('color', hex)
-         })
-       }
-     })
-  </script>
-</head>
-
-<body>
-  <a-scene>
-    <a-entity colorwheel></a-entity>
-    <a-sky color="#6EBAA7" color-listener></a-sky>
-  </a-scene>
-</body>
+<script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+<script src="https://unpkg.com/aframe-colorwheel-component/dist/aframe-colorwheel-component.min.js"></script>
 ```
 
-<!-- If component is accepted to the Registry, uncomment this. -->
-<!--
-Or with [angle](https://npmjs.com/package/angle/), you can install the proper
-version of the component straight into your HTML file, respective to your
-version of A-Frame:
-
-```sh
-angle install aframe-colorwheel-component
-```
--->
-
-#### npm
-
-Install via npm:
+### npm
 
 ```bash
-npm install aframe-colorwheel-component
+npm install aframe aframe-colorwheel-component
 ```
-
-Then require and use.
 
 ```js
-require('aframe');
-require('aframe-colorwheel-component');
+import 'aframe'
+import 'aframe-colorwheel-component'
 ```
 
-#### TODO / Roadmap
-* Enable setting swatch colors
-* Deeper customisation (padding, background colors, shader style)
-* Interop testing
+## Usage
+
+```html
+<a-scene>
+  <a-entity camera look-controls="pointerLockEnabled: false">
+    <a-entity cursor="rayOrigin: mouse" raycaster="objects: [colorwheel]"></a-entity>
+  </a-entity>
+
+  <a-colorwheel position="-1 1.4 -1.8" rotation="0 18 0" showhexvalue="true"></a-colorwheel>
+</a-scene>
+```
+
+Listen for the colour:
+
+```js
+AFRAME.registerComponent('colour-target', {
+  init () {
+    this.onColour = event => {
+      this.el.setAttribute('material', 'color', event.detail.hex)
+    }
+    document.body.addEventListener('didchangecolor', this.onColour)
+  },
+  remove () {
+    document.body.removeEventListener('didchangecolor', this.onColour)
+  }
+})
+```
+
+The event fires with:
+
+```js
+{
+  style: 'rgb(42, 168, 220)',
+  rgb: { r: 42, g: 168, b: 220 },
+  hsv: { h: 0.55, s: 0.81, v: 0.86 },
+  hex: '#2aa8dc'
+}
+```
+
+## API
+
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disabled` | boolean | `false` | Ignore clicks. |
+| `backgroundColor` | color | `#FFFFFF` | Panel background. |
+| `wheelSize` | number | `0.4` | Wheel radius in metres. The panel is sized from it. |
+| `showSelection` | boolean | `true` | Show the selected-colour circle in the top-left corner. |
+| `selectionSize` | number | `0.1` | Radius of the selection circle. |
+| `showHexValue` | boolean | `false` | Show the current hex value above the panel. Click it to copy. |
+| `showSwatches` | boolean | `false` | Show a swatch strip below the panel. |
+| `swatches` | array | black, white, red, blue, yellow, green, purple | Swatch colours, as a comma-separated attribute or an array. |
+
+The `a-colorwheel` primitive maps the lowercase attribute names
+(`backgroundcolor`, `wheelsize`, `showselection`, `selectionsize`,
+`showhexvalue`, `showswatches`).
+
+All properties are reactive. `swatches` rebuilds the strip in place; `wheelSize`,
+`showSelection`, `selectionSize`, `showHexValue` and `showSwatches` rebuild the UI.
+
+## Events and methods
+
+| Event | Detail | When |
+| --- | --- | --- |
+| `changecolor` | `{ style, rgb, hsv, hex }` | Emitted on the colour wheel entity after a pick. |
+| `didchangecolor` | same detail | Emitted on `document.body` for legacy listeners. |
+| `colorwheel-copied` | `{ value, copied }` | The hex readout was clicked. |
+
+```js
+const wheel = document.querySelector('a-colorwheel')
+wheel.setColor('#2aa8dc')   // returns false for an invalid value
+wheel.getColor()            // '#2aa8dc'
+```
+
+`setColor` moves both cursors and emits `changecolor`.
+
+## Notes
+
+- The component does not depend on `aframe-rounded`, A-Frame Material, TWEEN,
+  lodash or clipboard libraries. Rounded corners come from a THREE.Shape, tweens
+  from a local rAF helper and copying from `navigator.clipboard` with a
+  `document.execCommand` fallback.
+- Keep the raycaster filtered to the wheel entity (`objects: [colorwheel]`) so
+  floors and props do not intercept clicks.
+- The picker is flat, so it is best mounted on a wall, panel or controller menu.
+
+## Development
+
+```bash
+npm install
+npm run dev       # examples at http://localhost:5173
+npm test
+npm run lint
+npm run build     # dist/aframe-colorwheel-component{,.min}.js
+```
+
+## Licence
+
+MIT. Original component by Mo Kargas (DEVLAD).
